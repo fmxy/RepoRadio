@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>RepoRadio — Listen to open source · elevenlabs.io</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath stroke='white' stroke-width='3' stroke-linecap='round' d='M6 14v4m5-9v14m5-19v24m5-18v12m5-9v6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap head">
+<button id="brand" aria-label="RepoRadio home"><span class="mark"></span>RepoRadio</button>
+<nav><button id="home" class="active" data-icon="House">Home</button><button id="saved" data-icon="Bookmark">Saved</button></nav>
+<label id="searchBox"><span data-icon="Search"></span><input id="query" type="search" placeholder="Search episodes" aria-label="Search episodes" autocomplete="off"><kbd>/</kbd><button id="clear" hidden data-icon="X" aria-label="Clear search"></button></label>
+<a class="credit" href="https://elevenlabs.io/" target="_blank" rel="noopener">Powered by <strong><i></i>ElevenLabs</strong></a>
+</div></header>
+<main class="wrap">
+<section id="hero" aria-label="Featured episode">
+<div class="light"></div>
+<div class="feature">
+<div class="eyebrow"><span data-icon="Radio"></span> Featured episode</div>
+<h1></h1>
+<div class="meta"><a id="featureRepo" target="_blank" rel="noopener"></a><b>·</b><span id="featureTime"></span></div>
+<div class="actions"><button id="listen"></button><button class="round" id="keep"></button></div>
+</div>
+<div class="pager"><div id="dots"></div><button id="back" class="round" data-icon="ChevronLeft" aria-label="Previous featured episode"></button><button id="next" class="round" data-icon="ChevronRight" aria-label="Next featured episode"></button></div>
+</section>
+<section class="library">
+<div class="row"><h2 id="heading">All episodes</h2>
+<div class="view"><button id="hover" role="switch" aria-checked="true">Hover preview<span></span></button>
+<button id="grid" data-icon="LayoutGrid" aria-label="Grid view" aria-pressed="true"></button>
+<button id="list" data-icon="List" aria-label="List view" aria-pressed="false"></button></div></div>
+<div id="cards"></div>
+<p id="info">Narrated with <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a> · <a href="https://github.com/fmxy/RepoRadio" target="_blank" rel="noopener">RepoRadio on GitHub</a></p>
+</section>
+</main>
+<footer><div class="wrap player">
+<div class="now"><button id="track" aria-label="Open episode walkthrough"></button><button id="save"></button></div>
+<div class="transport">
+<div class="buttons"><button id="shuffle" data-icon="Shuffle" aria-label="Shuffle" aria-pressed="false"></button><button id="prev" data-icon="SkipBack" aria-label="Previous episode"></button><button id="play" aria-label="Play"></button><button id="skip" data-icon="SkipForward" aria-label="Next episode"></button><button id="repeat" data-icon="Repeat" aria-label="Repeat episode" aria-pressed="false"></button></div>
+<div class="seek"><span id="elapsed">0:00</span><input id="position" type="range" min="0" max="1" value="0" step="0.01" aria-label="Seek"><span id="duration"></span></div>
+</div>
+<div class="settings"><button id="speed" aria-label="Change playback speed">1×</button><button id="read" data-icon="FileText" aria-label="Transcript and code"></button><button id="mute" data-icon="Volume2" aria-label="Mute"></button><input id="volume" type="range" min="0" max="1" step=".01" value=".8" aria-label="Volume"></div>
+</div></footer>
+<dialog id="detail" aria-labelledby="dialogTitle">
+<div class="dialogBar"><span data-icon="AudioLines">Episode walkthrough</span><button id="close" class="round" aria-label="Close" data-icon="X"></button></div>
+<div id="episode"></div>
+</dialog>
+<div id="notice" role="status"></div>
+<script src="icons.js"></script>
+<script src="episodes.js"></script>
+<script src="app.js"></script>
+</body></html>
