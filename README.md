@@ -1,6 +1,6 @@
 # RepoRadio
 
-Jessica and Jack explore five software projects in five conversations, each under a minute. Listen while the transcript tracks the voices and the code panel follows the explanation.
+Jessica and Jack explore ten software projects in ten conversations, each under a minute. Listen while the transcript tracks the voices and the code panel follows the explanation.
 
 Open **index.html** directly in a modern browser. All audio, artwork and fonts are included. No account, API key, install or backend is needed. To make a single self-contained HTML file, run `python3 tools/bundle.py ../RepoRadio.html` from the repository root. When serving the separate files over HTTP, use a host that supports byte ranges for MP3 seeking.
 
@@ -18,6 +18,11 @@ Open **index.html** directly in a modern browser. All audio, artwork and fonts a
 3. **One button with React** — building a [reusable play button](https://react.dev/learn) for multiple tracks.
 4. **Friday updates with n8n** — turning [GitHub issues into a weekly draft](https://docs.n8n.io/data/data-structure/).
 5. **Building RepoRadio** — how the script, MP3 and playback clock fit together.
+6. **First gig with freeCodeCamp** — [learning HTML](https://www.freecodecamp.org/learn/) by building a band’s homepage.
+7. **One edit, eight VS Code cursors** — updating button labels with [multiple selections](https://code.visualstudio.com/docs/editing/codebasics#_multiple-selections-multicursor).
+8. **Take Three.js for a spin** — [rendering a rotating cube](https://threejs.org/manual/en/creating-a-scene.html) in the browser.
+9. **A trailer with Cinetic** — briefing a [coding agent](https://github.com/Leonxlnx/cinetic) on a 15-second launch video.
+10. **Meeting notes with Anarlog** — finding a forgotten launch date in a [meeting transcript](https://github.com/fastrepl/anarlog).
 
 ## Production
 

@@ -488,5 +488,495 @@ const episodes = [
     ],
     "file": "audio/4.mp3",
     "cover": "art/4.jpg"
+  },
+  {
+    "name": "freeCodeCamp",
+    "title": "First gig with<br>freeCodeCamp",
+    "repo": "freeCodeCamp/freeCodeCamp",
+    "length": 56.189,
+    "hue": 58,
+    "lit": "#fc46b442",
+    "cover": "art/5.jpg",
+    "file": "audio/5.mp3",
+    "source": "https://www.freecodecamp.org/learn/",
+    "label": "Band homepage · HTML",
+    "code": "<!doctype html>\n<html lang=\"en\">\n  <title>The Blank Files</title>\n  <h1>The Blank Files</h1>\n  <img src=\"gig.jpg\"\n       alt=\"Our trio on stage\">\n  <h2>On tour</h2>\n  <p>May 8 · Berlin</p>\n  <a href=\"/tickets\">Tickets</a>\n</html>",
+    "lines": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "cues": [
+      [
+        0,
+        "Jessica",
+        "Jack, I have a confession. I finished a six-hour coding tutorial, opened a blank file, and immediately went back to the tutorial."
+      ],
+      [
+        9.21,
+        "Jack",
+        "Oh, I know that feeling. You can follow every step, right up until nobody tells you the next one."
+      ],
+      [
+        15.16,
+        "Jessica",
+        "Exactly! So where would you send somebody who wants to build their first website?"
+      ],
+      [
+        19.99,
+        "Jack",
+        "freeCodeCamp. It’s a free, open-source place to learn programming. You write code in the browser, run the tests, and get feedback as you go."
+      ],
+      [
+        28.26,
+        "Jessica",
+        "Okay, so say I’m making a page for my band. I’ve got a photo, a tour date, and a link for tickets."
+      ],
+      [
+        34.84,
+        "Jack",
+        "Perfect. Now give the photo a description. Run the tests. See what you missed. Then close the lesson and make a second page from memory."
+      ],
+      [
+        43.47,
+        "Jessica",
+        "For the second show?"
+      ],
+      [
+        44.63,
+        "Jack",
+        "Look at you, booking a tour already."
+      ],
+      [
+        47.17,
+        "Jessica",
+        "One thing at a time. Try the first HTML lessons at freeCodeCamp, then build something you’d actually send to a friend."
+      ]
+    ]
+  },
+  {
+    "name": "VS Code",
+    "title": "One edit, eight<br>VS Code cursors",
+    "repo": "microsoft/vscode",
+    "length": 52.689,
+    "hue": 318,
+    "lit": "#248dff44",
+    "cover": "art/6.jpg",
+    "file": "audio/6.mp3",
+    "source": "https://code.visualstudio.com/docs/editing/codebasics#_multiple-selections-multicursor",
+    "label": "Multiple cursors · HTML",
+    "code": "<!-- Try this in VS Code -->\n<button>Buy</button>\n<button>Buy</button>\n<button>Buy</button>\n<p>Buy the album on vinyl.</p>\n\n<!-- Select the first Buy. -->\n<!-- Cmd+D or Ctrl+D twice -->\n<!-- Type Listen. -->",
+    "lines": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "cues": [
+      [
+        0,
+        "Jessica",
+        "Why did you just send me a video of yourself typing the word banana?"
+      ],
+      [
+        3.99,
+        "Jack",
+        "Look closer. I typed it once, and it appeared in eight different places."
+      ],
+      [
+        8.46,
+        "Jessica",
+        "You have my attention."
+      ],
+      [
+        10.29,
+        "Jack",
+        "It’s a trick in VS Code, Microsoft’s code editor. You can put a cursor in more than one place and edit all those spots at the same time."
+      ],
+      [
+        18.14,
+        "Jessica",
+        "Wait. I spent yesterday changing the word “Buy” to “Listen” on twenty little buttons. You’re telling me I could’ve done that in one go?"
+      ],
+      [
+        26.25,
+        "Jack",
+        "Yep. Select “Buy.” Hold Command on a Mac, or Control on Windows, and tap D to grab the next match. Keep going, then type “Listen.”"
+      ],
+      [
+        35.89,
+        "Jessica",
+        "What if there’s a “Buy” in the middle of a sentence that I actually want to keep?"
+      ],
+      [
+        39.65,
+        "Jack",
+        "That’s why I pick the matches one by one. You get to see exactly what you’re about to change."
+      ],
+      [
+        44.45,
+        "Jessica",
+        "Okay. Open a scratch file in VS Code, try it on three lines, and please, Jack, fix the banana buttons before we ship."
+      ]
+    ]
+  },
+  {
+    "name": "Three.js",
+    "title": "Take Three.js<br>for a spin",
+    "repo": "mrdoob/three.js",
+    "length": 49.789,
+    "hue": 154,
+    "lit": "#fcbc2944",
+    "cover": "art/7.jpg",
+    "file": "audio/7.mp3",
+    "source": "https://threejs.org/manual/en/creating-a-scene.html",
+    "label": "Spinning cube · JavaScript",
+    "code": "const scene = new THREE.Scene();\nconst camera = new THREE.PerspectiveCamera();\ncamera.position.z = 3;\nconst view = new THREE.WebGLRenderer();\nview.setSize(300, 300);\ndocument.body.append(view.domElement);\nconst cube = new THREE.Mesh(\n  new THREE.BoxGeometry(),\n  new THREE.MeshNormalMaterial()\n);\nscene.add(cube);\nview.setAnimationLoop(() => {\n  cube.rotation.y += 0.01;\n  view.render(scene, camera);\n});",
+    "lines": [
+      [
+        0,
+        12
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        8,
+        13
+      ]
+    ],
+    "cues": [
+      [
+        0,
+        "Jessica",
+        "I’ve been on this furniture website for ten minutes, just spinning a chair around."
+      ],
+      [
+        4.98,
+        "Jack",
+        "Are you thinking about buying it?"
+      ],
+      [
+        6.47,
+        "Jessica",
+        "No, I want to know how they got a whole chair into my browser."
+      ],
+      [
+        10.39,
+        "Jack",
+        "Oh, you’d love Three.js. It’s a JavaScript library for putting interactive 3D graphics on the web. Think of it like a tiny film studio."
+      ],
+      [
+        19.29,
+        "Jessica",
+        "Okay. I’m the director. What do I need?"
+      ],
+      [
+        22.0,
+        "Jack",
+        "A scene for the furniture, a camera to frame the shot, and a renderer to draw what the camera sees. Start with a cube. Give it a little turn every frame."
+      ],
+      [
+        31.09,
+        "Jessica",
+        "And if I want to spin it myself, I could use how far I drag the mouse to decide how much it turns?"
+      ],
+      [
+        36.59,
+        "Jack",
+        "Exactly. Now swap the cube for a chair, and there goes your afternoon."
+      ],
+      [
+        41.31,
+        "Jessica",
+        "Check out the examples on the Three.js site. Fair warning, I went in for one chair and came out wanting to build a solar system."
+      ]
+    ]
+  },
+  {
+    "name": "Cinetic",
+    "title": "A trailer<br>with Cinetic",
+    "repo": "Leonxlnx/cinetic",
+    "length": 52.349,
+    "hue": 19,
+    "lit": "#9b4eff44",
+    "cover": "art/8.jpg",
+    "file": "audio/8.mp3",
+    "source": "https://github.com/Leonxlnx/cinetic#readme",
+    "label": "Trailer brief · Markdown",
+    "code": "# RepoRadio · 15 seconds\nOpen on 100 browser tabs.\nClose them in time with the beat.\nLeave a single play button.\n\n## Assets\nUse cover.jpg and beat.wav.\n\n## Review\nPreview one frame, then play it.\nScale the button up by 20%.\nKeep the animation editable.",
+    "lines": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        8,
+        11
+      ]
+    ],
+    "cues": [
+      [
+        0,
+        "Jessica",
+        "Jack, imagine we’ve got fifteen seconds to make a trailer for RepoRadio. What’s the first thing on screen?"
+      ],
+      [
+        6.76,
+        "Jack",
+        "A hundred browser tabs. They start closing on the beat, until there’s just one little play button."
+      ],
+      [
+        12.05,
+        "Jessica",
+        "Oh, I can see it! Now how do we make that without spending all weekend learning video editing?"
+      ],
+      [
+        18.03,
+        "Jack",
+        "There’s a project called Cinetic. It gives an AI coding agent a set of motion design skills, so it can turn a brief into a video you can edit with code."
+      ],
+      [
+        26.41,
+        "Jessica",
+        "So I’d give it our cover art, the idea with the tabs, and a piece of music?"
+      ],
+      [
+        31.45,
+        "Jack",
+        "Yeah. Start with one shot. Have it render a frame, check the colors, then see how the movement feels with sound."
+      ],
+      [
+        38.19,
+        "Jessica",
+        "And if somebody wants the button bigger five minutes before launch?"
+      ],
+      [
+        41.88,
+        "Jack",
+        "Somebody. You mean you."
+      ],
+      [
+        44.21,
+        "Jessica",
+        "Absolutely. Check out the Cinetic demo on GitHub. Watch it with sound, then open the code and change one thing."
+      ]
+    ]
+  },
+  {
+    "name": "Anarlog",
+    "title": "Meeting notes<br>with Anarlog",
+    "repo": "fastrepl/anarlog",
+    "length": 51.069,
+    "hue": 279,
+    "lit": "#27e5da44",
+    "cover": "art/9.jpg",
+    "file": "audio/9.mp3",
+    "source": "https://github.com/fastrepl/anarlog#readme",
+    "label": "Find a decision · JavaScript",
+    "code": "// An example meeting transcript\nconst notes = [\n  \"Great idea. Ask Jack.\",\n  \"Jess has the details.\",\n  \"Launch date is Monday.\"\n];\n\nfunction findNote(phrase) {\n  return notes.find(line =>\n    line.toLowerCase().includes(phrase)\n  );\n}\n\nfindNote(\"launch date\");\n// \"Launch date is Monday.\"",
+    "lines": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        8,
+        2
+      ]
+    ],
+    "cues": [
+      [
+        0,
+        "Jessica",
+        "I found a note from our last meeting. It says, “Great idea. Ask Jack.”"
+      ],
+      [
+        5.34,
+        "Jack",
+        "That’s a shame, because my note says, “Jess has the details.”"
+      ],
+      [
+        9.58,
+        "Jessica",
+        "We need a better system. Have you tried Anarlog? It’s an open-source AI notepad for meetings that can turn the audio on your computer into a transcript."
+      ],
+      [
+        19.54,
+        "Jack",
+        "Is that one of those things where a little robot shows up as an extra guest on the call?"
+      ],
+      [
+        24.06,
+        "Jessica",
+        "No extra guest. And if you set it up with a local model, you can transcribe on your own machine. Your notes live in a local database, too."
+      ],
+      [
+        32.2,
+        "Jack",
+        "So I could actually find the bit where we agreed on a launch date?"
+      ],
+      [
+        35.6,
+        "Jessica",
+        "Yep. Just make sure everyone’s okay with recording first. I’d try it on a short practice call with a friend."
+      ],
+      [
+        41.89,
+        "Jack",
+        "Good plan. Oh, hang on, I found the date. It’s yesterday."
+      ],
+      [
+        46.04,
+        "Jessica",
+        "Fantastic. Check out Anarlog on GitHub. We’re gonna need another meeting."
+      ]
+    ]
   }
 ];
