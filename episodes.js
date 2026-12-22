@@ -3,24 +3,40 @@ const episodes = [
     "name": "ElevenLabs SDK",
     "title": "Inside the<br>ElevenLabs SDK",
     "repo": "elevenlabs/packages",
-    "length": 52.76,
+    "length": 55.066,
     "hue": 0,
     "lit": "#8950ff44",
     "source": "https://elevenlabs.io/docs/eleven-agents/customization/tools/client-tools",
-    "label": "Client tools · JavaScript",
-    "code": "const clientTools = {\n  showLyrics() {\n    const song = currentTrack();\n    if (!song.lyrics)\n      return \"Instrumental\";\n    showPanel(song.lyrics);\n    return \"Lyrics open\";\n  }\n};",
+    "label": "Hands-free cooking · JavaScript",
+    "code": "const clientTools = {\n  showStep({ number }) {\n    const step = findStep(number);\n    step.scrollIntoView();\n    highlight(step);\n  },\n  startTimer({ minutes }) {\n    countdown(minutes * 60);\n  }\n};",
     "lines": [
       [
         0,
-        5
-      ],
-      [
-        3,
         0
       ],
       [
-        4,
+        1,
         1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        7
       ],
       [
         7,
@@ -29,80 +45,53 @@ const episodes = [
       [
         8,
         1
-      ],
-      [
-        9,
-        2
-      ],
-      [
-        10,
-        4
-      ],
-      [
-        11,
-        6
       ]
     ],
     "cues": [
       [
         0,
-        "Bella",
-        "You're halfway through a song, and you say, show me the lyrics."
+        "Jessica",
+        "Okay, be honest. Have you ever yelled at a recipe on your phone because your hands were covered in dough?"
       ],
       [
-        3.76,
-        "Bella",
-        "A moment later, the words slide onto your screen."
+        6.36,
+        "Jack",
+        "Yesterday. All I wanted to know was, is that two teaspoons or two tablespoons?"
       ],
       [
-        7.36,
-        "Bella",
-        "How did a voice on a server open a panel in your browser?"
+        12.85,
+        "Jessica",
+        "That’s my pitch for the ElevenLabs JavaScript SDK. It lets you put a voice agent right inside an app, so you can ask it out loud."
       ],
       [
-        11.2,
-        "Bella",
-        "Here's the trick in the ElevenLabs JavaScript SDK."
+        20.5,
+        "Jack",
+        "Sure, but if it just reads the whole recipe back to me, I’m throwing the phone in the sink."
       ],
       [
-        15.04,
-        "Bella",
-        "The developer gives the agent a tool called show lyrics, and describes when to use it."
+        25.6,
+        "Jessica",
+        "Wait, here’s the fun part. You can give the agent little tools. Say, “Show me step four,” and your app can actually scroll there and highlight it."
       ],
       [
-        20.72,
-        "Bella",
-        "But where does the actual code live?"
+        34.62,
+        "Jack",
+        "Oh! So I could say, “Start a twelve-minute timer,” and see the countdown on screen?"
       ],
       [
-        23.4,
-        "George",
-        "Right there in the music player."
+        39.5,
+        "Jessica",
+        "Exactly. You write the timer once, and the agent can call it. What would you build first?"
       ],
       [
-        25.72,
-        "George",
-        "When the app starts a conversation, it registers a JavaScript function with the same name as the tool."
+        44.91,
+        "Jack",
+        "A button that orders pizza. Just in case."
       ],
       [
-        32.04,
-        "George",
-        "When the agent calls it, the SDK routes the request to that function."
-      ],
-      [
-        36.76,
-        "George",
-        "The function can read the current track, open the panel, and even tell the agent that this song is instrumental."
-      ],
-      [
-        43.72,
-        "George",
-        "Now the agent has a reason to say, sorry, no lyrics for this one."
-      ],
-      [
-        48.2,
-        "George",
-        "That tiny return value makes the conversation aware of what's on your screen."
+        47.59,
+        "Jessica",
+        "Fair. Check out the ElevenLabs SDK on GitHub. Start with one thing you wish you could do hands-free."
       ]
     ],
     "file": "audio/0.mp3",
@@ -112,107 +101,95 @@ const episodes = [
     "name": "Supabase",
     "title": "Why developers<br>love Supabase",
     "repo": "supabase/supabase",
-    "length": 52.12,
+    "length": 50.756,
     "hue": 242,
     "lit": "#05cc923b",
     "source": "https://supabase.com/docs/guides/database/postgres/row-level-security",
-    "label": "Row level security · SQL",
-    "code": "alter table public.playlists\n  enable row level security;\n\ncreate policy \"Read my playlists\"\n  on public.playlists\n  for select to authenticated\n  using (auth.uid() = owner_id);",
+    "label": "Who can edit a pin? · SQL",
+    "code": "alter table public.spots\n  enable row level security;\n\ncreate policy \"Edit your own pins\"\n  on public.spots\n  for update to authenticated\n  using (auth.uid() = owner_id)\n  with check (auth.uid() = owner_id);",
     "lines": [
       [
         0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
         4
       ],
       [
         5,
-        0
+        6
       ],
       [
         6,
-        1
-      ],
-      [
-        7,
         3
       ],
       [
-        8,
-        6
-      ],
-      [
-        9,
+        7,
         5
       ],
       [
-        10,
-        6
+        8,
+        7
       ]
     ],
     "cues": [
       [
         0,
-        "Bella",
-        "Imagine building a private playlist app."
+        "Jessica",
+        "I’ve got a Friday project for you. A map of the best cheap eats in town. You and your friends can drop pins and upload photos."
       ],
       [
-        2.72,
-        "Bella",
-        "You sign in, fetch the playlists, and get back exactly the ones you own."
+        7.56,
+        "Jack",
+        "Nice. How long do I have to build the whole backend?"
       ],
       [
-        7.84,
-        "Bella",
-        "Here's the part I love about Supabase."
+        10.68,
+        "Jessica",
+        "Well, I was hoping we could use it for dinner."
       ],
       [
-        10.48,
-        "Bella",
-        "You can leave the user filter out of that query and still get the right results."
+        14.03,
+        "Jack",
+        "Okay, Supabase it is. It gives you a Postgres database, sign-in, and file storage, all in one place."
       ],
       [
-        15.32,
-        "Bella",
-        "So where did we put the rule that keeps my embarrassing road trip playlist out of your library?"
+        21.77,
+        "Jessica",
+        "So I make a table for the restaurants, put the photos in storage, and my friends can log in to add their picks?"
       ],
       [
-        20.6,
-        "George",
-        "Inside Postgres."
+        27.84,
+        "Jack",
+        "Yep. And here’s my favorite bit. You can write a rule right in the database that says only the person who added a spot can edit it."
       ],
       [
-        22.6,
-        "George",
-        "First we enable row level security on the playlists table."
+        35.57,
+        "Jessica",
+        "You’re still upset I changed your favorite taco place to a dentist’s office."
       ],
       [
-        26.84,
-        "George",
-        "Then we give signed in listeners a read policy."
+        39.91,
+        "Jack",
+        "I walked three blocks with a group of people, Jess."
       ],
       [
-        30.2,
-        "George",
-        "For each row, compare the owner's ID with the identity from the listener's session."
-      ],
-      [
-        35.64,
-        "George",
-        "With just that policy, a regular authenticated request sees the rows that match."
-      ],
-      [
-        41.24,
-        "George",
-        "Even a brand new screen that forgets the filter has to follow the same rule."
-      ],
-      [
-        46.04,
-        "George",
-        "Try it with two test accounts."
-      ],
-      [
-        48.12,
-        "George",
-        "Run the exact same query in each, and watch the results change."
+        42.85,
+        "Jessica",
+        "I’m sorry! Check out the Supabase quickstart. Make a table, add your first pin, and maybe pick better friends."
       ]
     ],
     "file": "audio/1.mp3",
@@ -220,142 +197,97 @@ const episodes = [
   },
   {
     "name": "React",
-    "title": "How React<br>actually works",
+    "title": "One button<br>with React",
     "repo": "facebook/react",
-    "length": 53.16,
+    "length": 52.689,
     "hue": 328,
     "lit": "#087bff4a",
-    "source": "https://react.dev/learn/queueing-a-series-of-state-updates",
-    "label": "Updating state · JSX",
-    "code": "// Same snapshot three times\nsetCount(count + 1);\nsetCount(count + 1);\nsetCount(count + 1);\n\n// Queue three updates\nsetCount(n => n + 1);\nsetCount(n => n + 1);\nsetCount(n => n + 1);",
+    "source": "https://react.dev/learn",
+    "label": "Reusable play button · JSX",
+    "code": "function PlayButton({ track }) {\n  const active = useIsPlaying(track);\n  return (\n    <button onClick={() => toggle(track)}>\n      {active ? \"Pause\" : \"Play\"}\n    </button>\n  );\n}\n\n<PlayButton track=\"React\" />\n<PlayButton track=\"Supabase\" />",
     "lines": [
       [
         0,
         0
       ],
       [
+        1,
+        4
+      ],
+      [
         2,
-        1
-      ],
-      [
-        3,
-        3
-      ],
-      [
-        7,
         0
       ],
       [
-        9,
+        3,
+        9
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
         1
       ],
       [
-        11,
-        5
+        7,
+        4
       ],
       [
-        12,
-        6
-      ],
-      [
-        15,
-        7
-      ],
-      [
-        16,
-        8
+        8,
+        9
       ]
     ],
     "cues": [
       [
         0,
-        "Bella",
-        "I built a little applause button in React."
+        "Jessica",
+        "Jack, why are there six different play buttons in your design file?"
       ],
       [
-        2.88,
-        "Bella",
-        "Every click should add three claps."
+        3.98,
+        "Jack",
+        "Well, there’s the big one, the little one, the one on the episode card, the one that turns into a pause button…"
       ],
       [
-        5.24,
-        "Bella",
-        "So I took the current count, added one, and called the setter."
+        10.83,
+        "Jessica",
+        "I’m gonna stop you there. This is exactly why people love React. It’s a JavaScript library for building interfaces out of reusable components."
       ],
       [
-        9.12,
-        "Bella",
-        "Then I did that twice more."
+        20.34,
+        "Jack",
+        "So I make one play button, and then what, copy and paste it?"
       ],
       [
-        11.04,
-        "Bella",
-        "I clicked once."
+        24.68,
+        "Jessica",
+        "You just give it different instructions. This one plays the React episode. That one plays Supabase. Same button, different track."
       ],
       [
-        12.24,
-        "Bella",
-        "The counter went from zero to... one."
+        32.5,
+        "Jack",
+        "And if I want to change the icon on every single one?"
       ],
       [
-        15.52,
-        "Bella",
-        "Did React just lose two of my updates?"
+        35.48,
+        "Jessica",
+        "Change it once. And when you hit play, React can update all the places that show which episode’s playing."
       ],
       [
-        18.28,
-        "George",
-        "All three calls asked for the same thing."
+        41.45,
+        "Jack",
+        "Oh, that little bouncing waveform on the cover! I love that thing."
       ],
       [
-        21.48,
-        "George",
-        "Think of a render as a snapshot."
-      ],
-      [
-        23.88,
-        "George",
-        "The handler from that render sees a count of zero every time it reads that variable."
-      ],
-      [
-        29.32,
-        "George",
-        "So each call says, set the count to one."
-      ],
-      [
-        32.68,
-        "George",
-        "Here's the fix."
-      ],
-      [
-        33.96,
-        "George",
-        "Pass a function that takes the previous value and adds one."
-      ],
-      [
-        37.88,
-        "George",
-        "React puts those functions in a queue."
-      ],
-      [
-        40.6,
-        "George",
-        "The first gets zero and returns one."
-      ],
-      [
-        43.48,
-        "George",
-        "The second gets one and returns two."
-      ],
-      [
-        46.44,
-        "George",
-        "The last gets two and returns three."
-      ],
-      [
-        49.56,
-        "George",
-        "Same three calls, but now each one builds on the last."
+        45.47,
+        "Jessica",
+        "Try the quick start on the React site. Build a button, give it a job, then use it twice. That’s when it clicks."
       ]
     ],
     "file": "audio/2.mp3",
@@ -363,128 +295,97 @@ const episodes = [
   },
   {
     "name": "n8n",
-    "title": "Inside the<br>n8n workflow",
+    "title": "Friday updates<br>with n8n",
     "repo": "n8n-io/n8n",
-    "length": 52.52,
+    "length": 50.129,
     "hue": 88,
     "lit": "#f82d6244",
     "source": "https://docs.n8n.io/data/data-structure/",
-    "label": "Data flow · Pseudocode",
-    "code": "issues = GitHub.getIssues()\nmatches = Filter(issues,\n  item => item.json.title\n    .toLowerCase()\n    .includes(\"crash\")\n)\nlinks = Format(matches)\nSend(Aggregate(links))",
+    "label": "Weekly briefing · Pseudocode",
+    "code": "Schedule.friday(\"09:00\")\nissues = GitHub.closedThisWeek()\nlinks = issues.map(issue =>\n  issue.title + \" \" + issue.url\n)\ndraft = links.join(\"\\n\")\nReview(draft)\nSendAfterApproval(draft)",
     "lines": [
       [
         0,
         0
       ],
       [
-        3,
-        1
-      ],
-      [
-        6,
+        1,
         0
       ],
       [
-        8,
-        2
-      ],
-      [
-        9,
+        2,
         1
       ],
       [
-        10,
-        4
-      ],
-      [
-        12,
+        3,
         6
       ],
       [
-        13,
-        7
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        0
       ]
     ],
     "cues": [
       [
         0,
-        "Bella",
-        "A release goes out on Friday."
+        "Jessica",
+        "You know that Friday update I send out? The one with all the stuff we shipped that week?"
       ],
       [
-        2,
-        "Bella",
-        "On Monday, you open GitHub to find twenty new issues."
+        4.36,
+        "Jack",
+        "Yeah. It always lands at nine on the dot. Even when you’re on vacation."
       ],
       [
-        5.92,
-        "Bella",
-        "Three mention a crash, and you want those in the team's morning briefing."
+        8.76,
+        "Jessica",
+        "Exactly. That’s n8n. It’s a tool that lets you connect apps and automate a whole routine by linking steps together on a canvas."
       ],
       [
-        10.08,
-        "Bella",
-        "I could write a loop to check every title."
+        17.65,
+        "Jack",
+        "Hang on, so who wrote that lovely little thank-you to me last Friday?"
       ],
       [
-        12.64,
-        "Bella",
-        "But on the canvas in n8n, I just see a couple of boxes connected by a line."
+        21.79,
+        "Jessica",
+        "I did! I still write the fun bits. But every Friday it pulls the week’s closed issues from GitHub, grabs the links, and puts them in one draft."
       ],
       [
-        18.08,
-        "Bella",
-        "Where's the loop?"
+        30.6,
+        "Jack",
+        "And you can actually see what it pulled in before you send anything?"
       ],
       [
-        19.32,
-        "George",
-        "Look at what travels along that line."
+        33.74,
+        "Jessica",
+        "Yeah, click a step and look at the data. That’s how I spotted the same bug showing up twelve times."
       ],
       [
-        21.8,
-        "George",
-        "It's a list of items."
+        39.83,
+        "Jack",
+        "Oh, that was twelve different bugs."
       ],
       [
-        23.72,
-        "George",
-        "In this example, each item holds one issue, with a title, a link, and a number."
-      ],
-      [
-        29.88,
-        "George",
-        "The filter node checks a condition against each item."
-      ],
-      [
-        33.56,
-        "George",
-        "Does the title contain the word crash?"
-      ],
-      [
-        36.2,
-        "George",
-        "Twenty items go in, three come out."
-      ],
-      [
-        39.24,
-        "George",
-        "The next node can format a link for each match."
-      ],
-      [
-        42.6,
-        "George",
-        "If you want one morning briefing, put an aggregate node before the message step."
-      ],
-      [
-        47.72,
-        "George",
-        "That's the key to reading a workflow."
-      ],
-      [
-        50.36,
-        "George",
-        "Count the items between the boxes."
+        42.64,
+        "Jessica",
+        "Please don’t tell me that. Check out n8n. Start with one chore you’re tired of doing every week."
       ]
     ],
     "file": "audio/3.mp3",
@@ -494,74 +395,95 @@ const episodes = [
     "name": "RepoRadio",
     "title": "Building<br>RepoRadio",
     "repo": "fmxy/RepoRadio",
-    "length": 57.83,
+    "length": 51.722,
     "hue": 134,
     "lit": "#ff8b1944",
     "source": "https://github.com/fmxy/RepoRadio",
-    "label": "Player logic · JavaScript",
-    "code": "const audio = new Audio(file);\nconst cues = episode.cues;\n\nfunction seekTo(index) {\n  const [time] = cues[index];\n  audio.currentTime = time;\n  audio.play();\n}",
+    "label": "One playback clock · JavaScript",
+    "code": "const audio = new Audio(episode.file);\nconst cues = episode.cues;\n\nfunction jumpTo(index) {\n  audio.currentTime = cues[index][0];\n  audio.play();\n}\n\naudio.ontimeupdate = () =>\n  highlightAt(audio.currentTime);",
     "lines": [
       [
         0,
         0
       ],
       [
-        3,
+        1,
+        0
+      ],
+      [
+        2,
         1
       ],
       [
-        5,
-        3
+        3,
+        4
       ],
       [
-        6,
+        4,
+        9
+      ],
+      [
+        5,
         5
       ],
       [
+        6,
+        8
+      ],
+      [
         7,
-        6
+        0
+      ],
+      [
+        8,
+        5
       ]
     ],
     "cues": [
       [
         0,
-        "Bella",
-        "But where does the actual code live?"
+        "Jessica",
+        "Honest question. How many GitHub tabs do you have open right now?"
       ],
       [
-        2.84,
-        "George",
-        "Right there in the music player."
+        3.9,
+        "Jack",
+        "Do you mean in this window, or…"
       ],
       [
-        5.15,
-        "Heart",
-        "Recognize those voices? That's Bella and George from our first episode. We made that exchange with the ElevenLabs MCP connector."
+        6.38,
+        "Jessica",
+        "Right. Welcome to RepoRadio. We take one software project and give you the gist in about a minute, with two voices and a little code you can follow."
       ],
       [
-        14.2,
-        "Heart",
-        "Now let's take this player apart. Each recording starts out as a pair of separate tracks. We join them, and shift the second speaker's timestamps by the length of the first track, plus a short pause."
+        16.5,
+        "Jack",
+        "And you can actually jump into the conversation. Open the transcript, tap a line, and the audio goes straight there."
       ],
       [
-        26.41,
-        "Heart",
-        "That gives us a list of cues. Each one tells the player when a sentence starts, who's speaking, and what they say."
+        22.56,
+        "Jessica",
+        "Plus, the code lights up as we talk. Here’s the bit I love. Guess what happens at the exact moment you hit play?"
       ],
       [
-        33.14,
-        "Heart",
-        "Open the transcript and click a sentence. The player jumps to that second in the recording. The highlighted example follows the same clock."
+        29.76,
+        "Jack",
+        "Two tiny hosts wake up inside your laptop?"
       ],
       [
-        41.67,
-        "Heart",
-        "Even the hover preview comes from the same file. Leave the cover, and your previous episode can pick up where it left off."
+        32.44,
+        "Jessica",
+        "Close. We recorded these conversations in ElevenLabs ahead of time. Your browser just plays the file. Even the transcript runs off that same clock."
       ],
       [
-        48.77,
-        "Heart",
-        "So, how many new voice requests did it take to play this whole episode? Zero. You could switch off your Wi-Fi and play it again from the local folder."
+        41.32,
+        "Jack",
+        "So the hundredth listen costs exactly as many voice credits as the first?"
+      ],
+      [
+        45.71,
+        "Jessica",
+        "Zero. Pick a cover, hit play, and if something grabs you, there’s a link straight to the repo."
       ]
     ],
     "file": "audio/4.mp3",

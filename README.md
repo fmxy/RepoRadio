@@ -1,6 +1,6 @@
 # RepoRadio
 
-Five short audio walkthroughs of software projects. Listen while the transcript tracks the voices and the code panel follows the explanation.
+Jessica and Jack explore five software projects in five conversations, each under a minute. Listen while the transcript tracks the voices and the code panel follows the explanation.
 
 Open **index.html** directly in a modern browser. All audio, artwork and fonts are included. No account, API key, install or backend is needed. To make a single self-contained HTML file, run `python3 tools/bundle.py ../RepoRadio.html` from the repository root. When serving the separate files over HTTP, use a host that supports byte ranges for MP3 seeking.
 
@@ -13,15 +13,15 @@ Open **index.html** directly in a modern browser. All audio, artwork and fonts a
 
 ## Episodes
 
-1. **Inside the ElevenLabs SDK** — connecting a spoken request to a browser function via [client tools](https://elevenlabs.io/docs/eleven-agents/customization/tools/client-tools).
-2. **Why developers love Supabase** — a private playlist and [row level security](https://supabase.com/docs/guides/database/postgres/row-level-security).
-3. **How React actually works** — an applause counter and [queued state updates](https://react.dev/learn/queueing-a-series-of-state-updates).
-4. **Inside the n8n workflow** — how [items move between nodes](https://docs.n8n.io/data/data-structure/).
+1. **Inside the ElevenLabs SDK** — a hands-free recipe timer with [client tools](https://elevenlabs.io/docs/eleven-agents/customization/tools/client-tools).
+2. **Why developers love Supabase** — a shared restaurant map and [row level security](https://supabase.com/docs/guides/database/postgres/row-level-security).
+3. **One button with React** — building a [reusable play button](https://react.dev/learn) for multiple tracks.
+4. **Friday updates with n8n** — turning [GitHub issues into a weekly draft](https://docs.n8n.io/data/data-structure/).
 5. **Building RepoRadio** — how the script, MP3 and playback clock fit together.
 
 ## Production
 
-Original scripts voiced by Bella and George with [elevenlabs.io](https://elevenlabs.io) through the ElevenLabs MCP connector. The first four episodes pair their recordings. The fifth uses excerpts from the first and new local narration by Heart via [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). The player only plays finished files. There is no live generation or tracking.
+Original scripts performed by the Jessica and Jack John voices using Eleven v4 Dialogue on [elevenlabs.io](https://elevenlabs.io). Each conversation has nine alternating turns. Transcript cues were aligned to the downloaded audio locally. The MP3s are bundled with the site, so playback consumes no generation credits. There is no live generation or tracking.
 
 Each entry in `episodes.js` contains a file path, cover, transcript cues in seconds, a code example and a mapping from cue indexes to highlighted lines. All indexes start at zero. The front end is vanilla JavaScript and CSS.
 
