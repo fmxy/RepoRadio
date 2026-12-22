@@ -22,7 +22,7 @@ nav button:hover,.view button:hover,.settings button:hover,.buttons button:hover
 nav svg{width:17px;height:17px}
 nav .active{color:#fff;background:#ffffff11}
 nav .active svg,.view [aria-pressed=true] svg{fill:currentColor}
-#searchBox{margin-left:auto;display:flex;align-items:center;gap:10px;background:#19191c;border:1px solid var(--edge);height:40px;border-radius:24px;width:clamp(190px,23vw,370px);padding:0 12px 0 15px;color:var(--dim)}
+#searchBox{min-width:0;display:flex;align-items:center;gap:10px;background:#19191c;border:1px solid var(--edge);height:40px;border-radius:24px;width:clamp(190px,23vw,370px);padding:0 12px 0 15px;color:var(--dim)}
 #searchBox:focus-within{border-color:#777}
 #searchBox svg{width:17px}
 input[type=search]{min-width:0;width:100%;padding:0;background:none;color:white;outline:0;border:0;font-size:13px}
@@ -186,7 +186,7 @@ h1{letter-spacing:-.052em}
   .light{background:linear-gradient(90deg,#131216 2%,#101013f7 22%,#0d0d10c2 38%,transparent 65%)}
 }
 @media (min-width:821px) and (max-width:970px){
-  .head{gap:14px}.head .credit{display:none}#searchBox{width:26%}
+  .head{gap:14px}.head .credit{display:none}
 }
 @media (max-width:370px){
   nav button{gap:3px;padding:6px}#brand{font-size:18px;gap:4px}#brand svg{width:28px}
@@ -206,3 +206,40 @@ h1{letter-spacing:-.052em}
   .copy{margin-top:10px}
   .buttons{gap:22px}#play{width:36px;height:36px}.seek{margin-top:4px}
 }
+
+.utilities{display:flex;align-items:center;gap:12px;margin-left:auto;min-width:0}
+#theme{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:#19191c}
+#theme:hover{background:#29292e}
+@media(max-width:820px){.utilities{flex:1}#searchBox{flex:1}kbd{display:none}}
+@media(max-width:620px){.utilities{flex:0 0 100%;gap:9px}#theme{width:36px;height:36px}}
+
+:root[data-theme=light]{color-scheme:light;--paper:#fafafa;--dim:#61616c;--edge:#1818201a;--ink:#151519;--soft:#efeff2}
+[data-theme=light] body{color:var(--ink)}
+[data-theme=light] header{background:white;border-bottom-color:var(--edge)}
+[data-theme=light] :is(#searchBox,#theme){background:#f5f5f7}
+[data-theme=light] :is(#theme:hover,nav .active){background:var(--soft)}
+[data-theme=light] :is(input[type=search],.credit strong,nav .active,nav button:hover,.view button:hover,.view [aria-pressed=true],#prev,#skip,#save:hover,.settings button:hover,.buttons button:hover){color:var(--ink)}
+[data-theme=light] input::placeholder{color:#696974}
+[data-theme=light] kbd{border-color:var(--edge)}
+[data-theme=light] .credit i{border-color:currentColor}
+[data-theme=light] :is(.credit,.view,#hover,#info,#save,.buttons,.settings,.seek){color:var(--dim)}
+[data-theme=light] #hover:after{background:var(--edge)}
+[data-theme=light] #hover span{background:#aaaab4}
+[data-theme=light] #hover[aria-checked=true] span{background:var(--ink)}
+[data-theme=light] #hover[aria-checked=true] span:after{background:white}
+[data-theme=light] :where(#hero,.stamp,.quick){color:white}
+[data-theme=light] .list .quick{color:var(--ink);background:var(--soft)}
+[data-theme=light] footer{background:#fffffff5;border-color:var(--edge)}
+[data-theme=light] :is(#play,#dialogPlay,.playCover,#notice){background:var(--ink);color:white}
+[data-theme=light] .buttons [aria-pressed=true]{color:#7441c6}
+[data-theme=light] input[type=range]{background-image:linear-gradient(to right,var(--ink) var(--p,0%),#dcdce2 var(--p,0%))}
+[data-theme=light] input[type=range]::-webkit-slider-thumb{background:var(--ink)}
+[data-theme=light] dialog{background:white;color:var(--ink);border-color:var(--edge);box-shadow:0 18px 90px #17132926}
+[data-theme=light] dialog::backdrop{background:#16152155}
+[data-theme=light] :is(.dialogBar span,.script button,.example small){color:var(--dim)}
+[data-theme=light] #episode a{color:var(--dim)}
+[data-theme=light] :is(.example,.script button:hover){background:#f5f5f7}
+[data-theme=light] .example pre{color:#31313c}
+[data-theme=light] .script small{color:#7247ad}
+[data-theme=light] #close{background:var(--soft)}
+[data-theme=light] :is(.script button.current,.example .current){color:#281547;background:#eee7ff}

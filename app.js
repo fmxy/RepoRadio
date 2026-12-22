@@ -38,6 +38,19 @@ const art=(i,inside='')=>'<span class="art a'+i+'" style="--image:url('+episodes
 const copy=(i,sub=episodes[i].repo)=>'<span class="copy"><strong>'+episodes[i].name+'</strong><small>'+sub+'</small></span>';
 const playing=()=>!audio.paused||suspended;
 const label=(el,str)=>{el.title=str;el.setAttribute('aria-label',str)};
+const rootTheme=document.documentElement.dataset;
+function renderTheme(){
+  const light=rootTheme.theme==='light';
+  $('#theme').innerHTML=icon(light?'Moon':'Sun');
+  label($('#theme'),light?'Switch to dark mode':'Switch to light mode');
+  $('meta[name="theme-color"]').content=light?'#fafafa':'#0b0b0c';
+}
+$('#theme').onclick=()=>{
+  rootTheme.theme=rootTheme.theme==='light'?'dark':'light';
+  try { localStorage.setItem('rr:theme',rootTheme.theme) } catch {}
+  renderTheme();
+};
+renderTheme();
 function notice(str){
   $('#notice').textContent=str;
   clearTimeout(noticeTimer);
