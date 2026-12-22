@@ -6,7 +6,8 @@ Open **index.html** directly in a modern browser. All audio, artwork and fonts a
 
 ## Listening
 
-- Click Play or interact once to allow audio. Hover a cover for 450 ms to hear up to eight seconds. Leave to return to the previous track. Use the small play button to continue from the preview.
+- Hovering highlights covers silently by default. Click Play to listen.
+- Turn on **Play on hover** to listen while your pointer stays on a card. After a short delay, the episode plays until it ends or you move away. Your previous track then resumes. Click the cover’s play button to keep listening from the same spot.
 - Open a cover or click the transcript icon to see the walkthrough. Click a line to jump to the corresponding audio. The code examples are illustrative, with links to sources.
 - Search with `/`, switch layouts and bookmark episodes. Bookmarks and preferences stay in your browser when storage is available.
 

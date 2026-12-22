@@ -24,8 +24,8 @@ const saved=new Set(pref('saved')||[]);
 const audio=new Audio(), trial=new Audio();
 audio.preload='metadata';
 let current=0, featured=0, savedOnly=false, shuffle=false, repeat=false;
-let preview=-1, hoverTimer, endTimer, noticeTimer, suspended=false, warned=false;
-let showing=-1, lastCue=-1, speed=1, hoverEnabled=pref('hover')!==false;
+let preview=-1, hoverTimer, noticeTimer, suspended=false, warned=false;
+let showing=-1, lastCue=-1, speed=1, hoverEnabled=pref('playOnHover')===true;
 const n=episodes.length;
 const time=seconds=>Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
 const length=i=>time(Math.round(episodes[i].length));
@@ -133,7 +133,7 @@ function start(){
   audio.play().catch(err=>{if(err.name!=='AbortError')notice('Playback blocked. Click Play to try again.')});
 }
 function stopPreview(resume=true){
-  clearTimeout(hoverTimer);clearTimeout(endTimer);
+  clearTimeout(hoverTimer);
   if(preview<0)return;
   preview=-1;trial.pause();
   const restart=suspended;suspended=false;
@@ -146,10 +146,11 @@ async function previewTrack(i){
   preview=i;suspended=!audio.paused;
   if(suspended)audio.pause();
   trial.src=episodes[i].file;trial.volume=audio.volume*.72;trial.muted=audio.muted;
+  trial.playbackRate=speed;
   try{
     await trial.play();
     if(preview!==i)return;
-    sync();endTimer=setTimeout(()=>stopPreview(),8000);
+    sync();
   }catch(err){
     if(preview!==i)return;
     stopPreview();
@@ -225,7 +226,7 @@ $('#clear').onclick=()=>{$('#query').value='';library();$('#query').focus()};
 $('#list').onclick=()=>view(true);$('#grid').onclick=()=>view(false);
 $('#hover').setAttribute('aria-checked',hoverEnabled);
 $('#hover').onclick=()=>{
-  stopPreview();hoverEnabled=!hoverEnabled;pref('hover',hoverEnabled);
+  stopPreview();hoverEnabled=!hoverEnabled;pref('playOnHover',hoverEnabled);
   $('#hover').setAttribute('aria-checked',hoverEnabled);
 };
 $('#back').onclick=()=>feature(featured-1);$('#next').onclick=()=>feature(featured+1);
@@ -247,6 +248,7 @@ $('#detail').onclose=()=>{showing=-1};
 $('#detail').onclick=e=>{if(e.target===$('#detail')&&!e.target.matches(':hover'))e.target.close()};
 audio.onplay=audio.onpause=sync;
 audio.ontimeupdate=trial.ontimeupdate=progress;
+trial.onended=()=>stopPreview();
 audio.onended=()=>advance(1,true);
 audio.onerror=()=>notice('Audio unavailable. Check the audio folder.');
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()});
