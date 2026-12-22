@@ -30,4 +30,4 @@ Original scripts performed by the Jessica and Jack John voices using Eleven v4 D
 
 Each entry in `episodes.js` contains a file path, cover, transcript cues in seconds, a code example and a mapping from cue indexes to highlighted lines. All indexes start at zero. The front end is vanilla JavaScript and CSS.
 
-Independent private prototype. The free-plan ElevenLabs recordings are for noncommercial use. Keep the elevenlabs.io title attribution and review [publishing terms](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) before distribution. The project marks identify their respective projects. The hero image was generated with OpenAI. Inter and Lucide licenses are in `art/`.
+Independent prototype. The free-plan ElevenLabs recordings are for noncommercial use. Keep the elevenlabs.io title attribution and review [publishing terms](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) before distribution. The project marks identify their respective projects. The hero image was generated with OpenAI. Inter and Lucide licenses are in `art/`.
