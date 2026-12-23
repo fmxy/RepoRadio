@@ -2,6 +2,12 @@
 
 Jessica and Jack explore ten software projects in ten conversations, each under a minute. Listen while the transcript tracks the voices and the code panel follows the explanation.
 
+**[Listen to RepoRadio](https://fmxy.github.io/RepoRadio/)**
+
+[![RepoRadio home feed in light mode with the featured ElevenLabs SDK episode, ten episode covers and the audio player](docs/home-feed.jpg)](https://fmxy.github.io/RepoRadio/)
+
+## Run locally
+
 Open **index.html** directly in a modern browser. All audio, artwork and fonts are included. No account, API key, install or backend is needed. To make a single self-contained HTML file, run `python3 tools/bundle.py ../RepoRadio.html` from the repository root. When serving the separate files over HTTP, use a host that supports byte ranges for MP3 seeking.
 
 ## Listening
